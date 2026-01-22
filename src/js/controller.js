@@ -1,0 +1,57 @@
+import * as model from './model.js';
+import recipeView from './views/RecipeView.js';
+import searchView from './views/searchViews.js';
+import resultsView from './views/ResultView.js';
+
+const timeout = function (s) {
+  return new Promise(function (_, reject) {
+    setTimeout(function () {
+      reject(new Error(`Request took too long! Timeout after ${s} second`));
+    }, s * 1000);
+  });
+};
+
+async function controlRecipes() {
+  try {
+
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+
+    recipeView.renderSpinner();
+
+    // Load recipe into the model
+    await model.loadRecipe(id);
+    recipeView.render(model.state.recipe);
+
+  } catch (err) {
+    recipeView.renderError();
+  }
+
+}
+
+const init = function () {
+  recipeView.addHandlerRender(controlRecipes);
+  searchView.addHandlerSearch(controlSearchResults);
+};
+init();
+
+async function controlSearchResults() {
+  try {
+    const query = searchView.getQuery();
+    if (!query) return;
+
+    resultsView.renderSpinner();
+
+    await model.loadSearchResults(query);
+    
+    resultsView.render(model.state.search.results);
+    // console.log(model.state.search.results)
+  } catch (err) {
+    console.log(err);
+  }
+}
+// showRecipe();
+
+// https://forkify-api.herokuapp.com/v2
+
+///////////////////////////////////////
