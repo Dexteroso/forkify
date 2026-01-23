@@ -1,11 +1,13 @@
 import { API_URL } from './config.js';
 import { getJSON } from './helpers.js';
+import { RES_PER_PAGE } from './config.js';
 
 export const state = {
   recipe: {},
   search: {
     query: '',
     results: [],
+    page: 1,
   },
 };
 
@@ -34,7 +36,6 @@ export const loadRecipe = async function (id) {
   }
 };
 
-
 export const loadSearchResults = async function (query) {
   try {
     const data = await getJSON(`${API_URL}?search=${query}`);
@@ -53,4 +54,13 @@ export const loadSearchResults = async function (query) {
     throw err;
   }
 
+};
+
+export const getSearchResultsPage = function (page = state.search.page) {
+  state.search.page = page;
+
+  const start = (page - 1) * RES_PER_PAGE;
+  const end = page * RES_PER_PAGE;
+
+  return state.search.results.slice(start, end);
 };

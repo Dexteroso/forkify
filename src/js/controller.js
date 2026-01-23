@@ -44,7 +44,7 @@ async function controlSearchResults() {
 
     await model.loadSearchResults(query);
     
-    resultsView.render(model.state.search.results);
+    resultsView.render(model.getSearchResultsPage());
     // console.log(model.state.search.results)
   } catch (err) {
     console.log(err);
