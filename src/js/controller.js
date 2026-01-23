@@ -45,14 +45,22 @@ const controlPagination = function (goToPage) {
 const init = function () {
 
   // Fix para íconos estáticos que vienen en index.html (Netlify/production)
-document
-  .querySelectorAll('use[href^="src/img/icons.svg#"], use[xlink\\:href^="src/img/icons.svg#"]')
-  .forEach(el => {
-    const raw = el.getAttribute('href') || el.getAttribute('xlink:href');
-    const fragment = raw.split('#')[1];
-    el.setAttribute('href', `${icons}#${fragment}`);
-  });
-//Termina aquí
+  const spriteUrl = icons.startsWith('http') ? icons : new URL(icons, window.location.origin).href;
+
+  document
+    .querySelectorAll('use[href], use[xlink\\:href]')
+    .forEach(el => {
+      const raw = el.getAttribute('href') || el.getAttribute('xlink:href') || '';
+      if (!raw.includes('#')) return;
+
+      const fragment = raw.split('#')[1];
+      if (!fragment) return;
+
+      const value = `${spriteUrl}#${fragment}`;
+      el.setAttribute('href', value);
+      el.setAttribute('xlink:href', value);
+    });
+  //Termina aquí
 
   recipeView.addHandlerRender(controlRecipes);
   searchView.addHandlerSearch(controlSearchResults);
@@ -63,7 +71,9 @@ document
   // Termina
   
 };
-init();
+// init();
+// Ensure DOM exists before we try to rewrite <use href="..."> links
+window.addEventListener('DOMContentLoaded', init);
 
 async function controlSearchResults() {
   try {
