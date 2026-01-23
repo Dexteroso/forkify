@@ -3,6 +3,7 @@ import recipeView from './views/RecipeView.js';
 import searchView from './views/searchViews.js';
 import resultsView from './views/ResultView.js';
 import paginationView from './views/paginationView.js';
+import icons from 'url:../img/icons.svg';
 
 const timeout = function (s) {
   return new Promise(function (_, reject) {
@@ -42,6 +43,17 @@ const controlPagination = function (goToPage) {
 // Termina  
 
 const init = function () {
+
+  // Fix para íconos estáticos que vienen en index.html (Netlify/production)
+document
+  .querySelectorAll('use[href^="src/img/icons.svg#"], use[xlink\\:href^="src/img/icons.svg#"]')
+  .forEach(el => {
+    const raw = el.getAttribute('href') || el.getAttribute('xlink:href');
+    const fragment = raw.split('#')[1];
+    el.setAttribute('href', `${icons}#${fragment}`);
+  });
+//Termina aquí
+
   recipeView.addHandlerRender(controlRecipes);
   searchView.addHandlerSearch(controlSearchResults);
 
