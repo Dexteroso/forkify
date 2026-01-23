@@ -30,9 +30,26 @@ async function controlRecipes() {
 
 }
 
+// Esto no viene en el PDF del proyecto
+// Inicia
+const controlPagination = function (goToPage) {
+  // 1) Render NEW results
+  resultsView.render(model.getSearchResultsPage(goToPage));
+
+  // 2) Render NEW pagination buttons
+  paginationView.render(model.state.search);
+};
+// Termina  
+
 const init = function () {
   recipeView.addHandlerRender(controlRecipes);
   searchView.addHandlerSearch(controlSearchResults);
+
+  // Esto no viene en el PDF del proyecto
+  // Inicia
+  paginationView.addHandlerClick(controlPagination);
+  // Termina
+  
 };
 init();
 
