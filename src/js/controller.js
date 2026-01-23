@@ -2,6 +2,7 @@ import * as model from './model.js';
 import recipeView from './views/RecipeView.js';
 import searchView from './views/searchViews.js';
 import resultsView from './views/ResultView.js';
+import paginationView from './views/paginationView.js';
 
 const timeout = function (s) {
   return new Promise(function (_, reject) {
@@ -43,8 +44,9 @@ async function controlSearchResults() {
     resultsView.renderSpinner();
 
     await model.loadSearchResults(query);
-    
+
     resultsView.render(model.getSearchResultsPage());
+    paginationView.render(model.state.search);
     // console.log(model.state.search.results)
   } catch (err) {
     console.log(err);

@@ -8,6 +8,7 @@ export const state = {
     query: '',
     results: [],
     page: 1,
+    resultsPerPage: RES_PER_PAGE,
   },
 };
 
@@ -40,6 +41,7 @@ export const loadSearchResults = async function (query) {
   try {
     const data = await getJSON(`${API_URL}?search=${query}`);
     state.search.query = query;
+    state.search.page = 1;
     state.search.results = data.data.recipes.map(rec => {
       return {
         id: rec.id,
@@ -53,7 +55,6 @@ export const loadSearchResults = async function (query) {
     console.log(`${err} 💥💥💥💥`);
     throw err;
   }
-
 };
 
 export const getSearchResultsPage = function (page = state.search.page) {
