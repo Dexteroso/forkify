@@ -8,7 +8,7 @@
   "source": "index.html",
   "scripts": {
     "start": "parcel index.html",
-    "build": "parcel build index.html  --public-url ./"
+    "build": "parcel build index.html --no-optimize --no-source-maps"
   },
   "dependencies": {
     "fracty": "^1.0.12",
